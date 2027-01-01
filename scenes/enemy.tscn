@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cqfsbdepu72lu"]
+
+[ext_resource type="Script" uid="uid://bibeamu5vedcd" path="res://scenes/enemy.gd" id="1_5uy6h"]
+[ext_resource type="Texture2D" uid="uid://b5sawbp67ye7f" path="res://assets/sprites/slime_green.png" id="1_7p1mj"]
+[ext_resource type="PackedScene" uid="uid://caluc1hf1sj3i" path="res://scenes/lethalsomething.tscn" id="2_md0e3"]
+[ext_resource type="Script" uid="uid://du1kiwrv4rc7o" path="res://scenes/slime.gd" id="3_c4w8v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md0e3"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ra3w"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xwavj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md0e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ra3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nenq2"]
+size = Vector2(9, 11)
+
+[node name="Node2D" type="Node2D" unique_id=1963463351]
+script = ExtResource("1_5uy6h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=627221336]
+visibility_layer = 2
+sprite_frames = SubResource("SpriteFrames_xwavj")
+autoplay = "default"
+frame = 3
+frame_progress = 0.98982775
+script = ExtResource("3_c4w8v")
+
+[node name="lethalsomething" parent="." unique_id=168783058 instance=ExtResource("2_md0e3")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lethalsomething" unique_id=1888359786]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_nenq2")

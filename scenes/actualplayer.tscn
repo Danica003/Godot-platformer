@@ -43,13 +43,14 @@ animations = [{
 radius = 5.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1746225776]
+collision_layer = 2
 script = ExtResource("1_bi1y3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=677536580]
 sprite_frames = SubResource("SpriteFrames_3pbfr")
 autoplay = "default"
-frame = 1
-frame_progress = 0.5230972
+frame = 2
+frame_progress = 0.61246043
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=481776891]
 position = Vector2(0, 5)
